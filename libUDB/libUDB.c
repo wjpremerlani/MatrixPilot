@@ -118,8 +118,8 @@ extern uint16_t no_jostle_count ;
 
 // for testing purposes, equivalent to a delay of 2*10 = 20 seconds
 //#define MAX_NO_JOSTLE 10 
-// for production purposes, equivalent to a delay of 2*1800 = 3600 seconds
-#define MAX_NO_JOSTLE 1800
+// for production purposes, equivalent to a delay of 2*2700 = 5400 seconds = 1.5 hours
+#define MAX_NO_JOSTLE 2700
 
 // udb_run either goes into idle mode or all power down mode,
 // depending on how long there has not been any jostling.
