@@ -53,7 +53,7 @@
 // do not select this option during new wolf-pac commissioning
 //
 #define BATTERY_SAVER
-#define LV_DETECTION
+//#define LV_DETECTION
 //
 //
 //***************************************************************************************
@@ -108,7 +108,8 @@
 //#define SPECTRAL_ANALYSIS_CONTINUOUS // also known as the fire hose, define SERIAL_PRIORITY
 //#define SERIAL_PRIORITY
 //#define TEST_SLED // set logging Hz to 200 start at 15
-//#define KUFEN // set logging Hz to 200 and start angle to 30 degrees
+//#define KUFEN 4 // 4,000 samples per second kufen option
+#define KUFEN 1 // 1,000 samples per second kufen option
 //#define HELMET_IMU // set logging Hz to 200, start to 15 and stop to 165
 //#define DRIFT_RESEARCH
 

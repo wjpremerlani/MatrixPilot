@@ -1367,7 +1367,7 @@ void send_imu_data(void)
                 {
                     clipping_counter = clipping_counter + 1 ;
                 }
-                if(accel_read_buffer_index) {   
+                if(accel_read_buffer_index&& (KUFEN == 4 )) { 
                 serial_output("%i,%.2f,%.2f,%.2f,%u,%u,%u,%u\r\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n", 
                         
                 -z_accel[20*accel_read_buffer_index],
@@ -1400,9 +1400,50 @@ void send_imu_data(void)
 				                
 			
                 }
-                else
+                else if ( KUFEN == 4 )
                 {
                 serial_output("%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n", 
+                 -z_accel[20*accel_read_buffer_index],
+                
+                -z_accel[20*accel_read_buffer_index+4],
+                
+                -z_accel[20*accel_read_buffer_index+8],
+                
+                -z_accel[20*accel_read_buffer_index+12],
+                
+                -z_accel[20*accel_read_buffer_index+16]
+                
+                        
+                        
+                        );
+                }
+
+                if(accel_read_buffer_index&& (KUFEN == 1 )) { 
+                serial_output("%i,%.2f,%.2f,%.2f,%u,%u,%u,%u\r\n%i\n%i\n%i\n%i\n", 
+                        
+                -z_accel[20*accel_read_buffer_index],
+                 yaw_angle_8k , pitch_angle_8k , roll_angle_8k ,udb_cpu_load(),
+                 z_max_min ,
+                 max_gyro/328 ,record_number ++ ,
+                
+                -z_accel[20*accel_read_buffer_index+4],
+                
+                -z_accel[20*accel_read_buffer_index+8],
+                
+                -z_accel[20*accel_read_buffer_index+12],
+                
+                -z_accel[20*accel_read_buffer_index+16]
+               
+                        
+                        
+                        );
+
+				                
+			
+                }
+                else if ( KUFEN == 1 )
+                {
+                serial_output("%i\n%i\n%i\n%i\n%i\n", 
                  -z_accel[20*accel_read_buffer_index],
                 -z_accel[20*accel_read_buffer_index+1],
                 -z_accel[20*accel_read_buffer_index+2],
@@ -1428,6 +1469,7 @@ void send_imu_data(void)
                         );
                 }
 
+                
         }
                        
 
