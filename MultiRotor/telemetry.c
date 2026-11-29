@@ -682,7 +682,7 @@ void send_imu_data(void)
                 serial_output("*--> test sled, x_force and pitch logged at 1kHz <--*\r\n");
 #endif //  TEST_SLED
 #ifdef  KUFEN
-                serial_output("*--> Kufen logging <--*\r\n");
+                serial_output("*--> Kufen logging at %i000 Hz <--*\r\n",KUFEN);
  #endif //  KUFEN                               
 			}
 			break;
