@@ -1,12 +1,12 @@
 // list of wolf_pacs, select one for programming by uncommenting its line
 //
-#define LUGE7_SN050
+//#define LUGE7_SN050
 //#define LUGE7_SN051
 //#define LUGE7_SN052
 //#define LUGE7_SN053
 //#define LUGE7_SN054
 
-//#define LUGE7_SN080
+#define LUGE7_SN080
 //#define LUGE7_SN081
 //#define LUGE7_SN082
 //#define LUGE7_SN083

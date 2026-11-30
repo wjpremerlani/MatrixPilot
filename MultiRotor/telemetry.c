@@ -671,7 +671,7 @@ void send_imu_data(void)
 		case 3:
 			{
 				serial_output(DATE);
-                serial_output("%u MIPS\r\n",MIPS);
+                serial_output("%u MIPS\n",MIPS);
 #ifdef SPECTRAL_ANALYSIS_BURST
                 serial_output("*--> roll analysis logging <--*\r\n");
 #endif // SPECTRAL_ANALYSIS_BURST
@@ -681,14 +681,12 @@ void send_imu_data(void)
 #ifdef  TEST_SLED
                 serial_output("*--> test sled, x_force and pitch logged at 1kHz <--*\r\n");
 #endif //  TEST_SLED
-#ifdef  KUFEN
-                serial_output("*--> Kufen logging at %i000 Hz <--*\r\n",KUFEN);
- #endif //  KUFEN                               
+ 
 			}
 			break;
 		case 4:
 			{
-				serial_output("Measurements expressed in north-east-down body frame.\r\n") ;
+				serial_output("Measurements expressed in north-east-down body frame.\n") ;
 			}
 			break ;	
 		case 5:
@@ -701,7 +699,7 @@ void send_imu_data(void)
 #ifdef HELMET_IMU
                 serial_output("Raw accelerometer and gyro data logged 1000 times per second.\r\n");
 #else
-				serial_output("Euler angle version.\r\n");
+				serial_output("Euler angle version.\n");
 #endif //
 #endif // LOG_EULER
 #ifdef LOG_RATE_AND_EULER
@@ -715,7 +713,7 @@ void send_imu_data(void)
 		case 6:
 			{
 #ifndef HELMET_IMU
-				serial_output("Specific forces in ft/s^2.\r\n") ;
+				serial_output("Specific forces in ft/s^2.\n") ;
 #else
                 serial_output("All data is divided by full scale, multiplied by 5000,\r\n");
 #endif // HELMET_IMU
@@ -724,7 +722,7 @@ void send_imu_data(void)
 		case 7:
 			{
 #ifndef HELMET_IMU
-				serial_output("Gyro data is reported in degrees per second.\r\n");
+				serial_output("Gyro data is reported in degrees per second.\n");
 #else
                 serial_output("and then 5000 is added.\r\n");
 #endif
@@ -737,18 +735,18 @@ void send_imu_data(void)
 		break ;
 		case 9:
 			{
-				serial_output( "Accelerometer range is %i times gravity.\r\n" , ACCEL_RANGE ) ;
+				serial_output( "Accelerometer range is %i times gravity.\n" , ACCEL_RANGE ) ;
 			}
 			break ;
 		case 10:
 			{
-				serial_output( "Gyro range is %i deg/sec.\r\n" , GYRO_RANGE ) ;
+				serial_output( "Gyro range is %i deg/sec.\n" , GYRO_RANGE ) ;
 			}
 			break ;
 		case 12:
 			{
 #ifndef HELMET_IMU
-				serial_output("Gyro calibrations are x=%6.4f, y=%6.4f, z=%6.4f.\r\n", 
+				serial_output("Gyro calibrations are x=%6.4f, y=%6.4f, z=%6.4f.\n", 
 						CALIBRATIONX ,CALIBRATIONY,CALIBRATIONZ );	
 #endif // HELMET_IMU
 			}
@@ -757,7 +755,7 @@ void send_imu_data(void)
             {
 #ifndef HELMET_IMU
                 
-                serial_output("Gyro strain offsets are x=%i, y=%i, z=%i.\r\nZ->X cross coupling = %i.\r\n",
+                serial_output("Gyro strain offsets are x=%i, y=%i, z=%i.\r\nZ->X cross coupling = %i.\n",
                         residual_offset[0] , residual_offset[1] , residual_offset[2] , cross_coupling
                         );
 #endif // HELMET_IMU                
@@ -767,20 +765,20 @@ void send_imu_data(void)
             {
 #ifndef HELMET_IMU
                
-                serial_output("Jostling is detected when total noise standard deviation is larger than %i.\r\n",
+                serial_output("Jostling is detected when total noise standard deviation is larger than %i.\n",
                         TOTAL_STANDARD_DEVIATION );
 #endif // HELMET_IMU
             }
             break ;
 		case 16:
 			{
-				serial_output("Tilt start angle = %i deg, stop = %i deg.\r\n", TILT_START , TILT_STOP);
+				serial_output("Tilt start angle = %i deg, stop = %i deg.\n", TILT_START , TILT_STOP);
 			}
 			break ;
 		case 18:
 			{
 #ifndef HELMET_IMU
-				serial_output( "Accel offsets are x=%i, y=%i, z=%i.\r\n",
+				serial_output( "Accel offsets are x=%i, y=%i, z=%i.\n",
 					accel_residual_offset[0] ,
 					accel_residual_offset[1] , 
 					accel_residual_offset[2] 
@@ -791,7 +789,7 @@ void send_imu_data(void)
 		case 19:
 			{
 #ifndef HELMET_IMU
-				serial_output( "Accel calibrations are x=%i, y=%i, z=%i.\r\n",
+				serial_output( "Accel calibrations are x=%i, y=%i, z=%i\n",
 					CAL_GRAV_X ,
 					CAL_GRAV_Y , 
 					CAL_GRAV_Z 
@@ -801,15 +799,13 @@ void send_imu_data(void)
 			break;
 		case 20:
 			{
-#ifdef KUFEN
-				serial_output("Run data rate is %i records/s.\r\nBetween runs residuals are logged every %i seconds.\r\n", 
-                        LOGGER_HZ/2 , RESIDUAL_LOG_PERIOD  );   
-#else
-#ifndef HELMET_IMU
-				serial_output("Run data rate is %i records/s.\r\nBetween runs residuals are logged every %i seconds.\r\n", 
-                        LOGGER_HZ , RESIDUAL_LOG_PERIOD  );
-#endif //HELMET_IMU
-#endif // KUFEN
+#if  ( KUFEN == 4 )
+                serial_output("*--> Kufen logging at 4000 Hz <--*\n");
+#endif //  KUFEN 4 
+#if  ( KUFEN == 1 )
+                serial_output("*--> Kufen-lite logging at 1000 Hz <--*\n");
+#endif //  KUFEN  
+
 			}
 			break;
 		case 21:
@@ -974,7 +970,9 @@ void send_imu_data(void)
 #endif //BUILD_OFFSET_TABLE
 			}
 			break ;	
-		case 25:
+        case 24 :
+              
+            
             start_residuals = 1 ;
             hasWrittenHeader = 1 ;
 			break ;
@@ -1329,8 +1327,88 @@ void send_imu_data(void)
             udb_background_trigger(&log_x_accel_data); 
 
 #endif // TEST_SLED 
+            
+#if ( KUFEN == 1) 
+
+                        int16_t z_min = -z_accel[20*accel_read_buffer_index] ;
+            int16_t z_max = z_min ;
+            int16_t z_value = z_max ;
+            uint16_t z_max_min = 0 ;
+            int sample_offset = 1 ;
+            
+            for ( sample_offset = 1 ; sample_offset <= 19 ; sample_offset++ )
+            {
+                z_value = -z_accel[20*accel_read_buffer_index+sample_offset] ;
+                if ( z_value > z_max ) z_max = z_value ;
+                if ( z_value < z_min ) z_min = z_value ;
+            }
+            
+            z_max_min =(uint16_t) ((z_max-1)/2 - (z_min+1)/2) ;
+            
+            uint16_t g_max_pct = max_gyro/328 ;
+            
+            if ( z_max_min < 1000 )
+            {
+                if ( clipping_counter > 0)
+                {
+                    clipping_counter = clipping_counter - 1 ;
+                }
+                serial_output("%i,%.2f,%.2f,%.2f,%u,%u,%u,%u\r\n", 
+                        
+                -z_accel[20*accel_read_buffer_index],
+                 yaw_angle_8k , pitch_angle_8k , roll_angle_8k ,udb_cpu_load(),
+                 z_max_min ,
+                 g_max_pct ,record_number ++ );
+            }
+            else
+            {
+                if ( clipping_counter < 200 )
+                {
+                    clipping_counter = clipping_counter + 1 ;
+                }
+                if(accel_read_buffer_index) { 
+                serial_output("%i,%.2f,%.2f,%.2f,%u,%u,%u,%u\r\n%i\n%i\n%i\n%i\n", 
+                        
+                -z_accel[20*accel_read_buffer_index],
+                 yaw_angle_8k , pitch_angle_8k , roll_angle_8k ,udb_cpu_load(),
+                 z_max_min ,
+                 max_gyro/328 ,record_number ++ ,
                 
-#ifdef KUFEN
+                -z_accel[20*accel_read_buffer_index+4],
+                
+                -z_accel[20*accel_read_buffer_index+8],
+                
+                -z_accel[20*accel_read_buffer_index+12],
+                
+                -z_accel[20*accel_read_buffer_index+16]
+                
+                        
+                        
+                        );				                
+			
+                }
+                else
+                {
+                serial_output("%i\n%i\n%i\n%i\n%i\n", 
+                 -z_accel[20*accel_read_buffer_index],
+                
+                -z_accel[20*accel_read_buffer_index+4],
+                
+                -z_accel[20*accel_read_buffer_index+8],
+                
+                -z_accel[20*accel_read_buffer_index+12],
+                
+                -z_accel[20*accel_read_buffer_index+16]
+                                  
+                        
+                        );
+                }                
+        }
+            
+#endif
+
+                
+#if ( KUFEN == 4) 
             int16_t z_min = -z_accel[20*accel_read_buffer_index] ;
             int16_t z_max = z_min ;
             int16_t z_value = z_max ;
@@ -1367,7 +1445,7 @@ void send_imu_data(void)
                 {
                     clipping_counter = clipping_counter + 1 ;
                 }
-                if(accel_read_buffer_index&& (KUFEN == 4 )) { 
+                if(accel_read_buffer_index) { 
                 serial_output("%i,%.2f,%.2f,%.2f,%u,%u,%u,%u\r\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n", 
                         
                 -z_accel[20*accel_read_buffer_index],
@@ -1400,50 +1478,9 @@ void send_imu_data(void)
 				                
 			
                 }
-                else if ( KUFEN == 4 )
+                else
                 {
                 serial_output("%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n%i\n", 
-                 -z_accel[20*accel_read_buffer_index],
-                
-                -z_accel[20*accel_read_buffer_index+4],
-                
-                -z_accel[20*accel_read_buffer_index+8],
-                
-                -z_accel[20*accel_read_buffer_index+12],
-                
-                -z_accel[20*accel_read_buffer_index+16]
-                
-                        
-                        
-                        );
-                }
-
-                if(accel_read_buffer_index&& (KUFEN == 1 )) { 
-                serial_output("%i,%.2f,%.2f,%.2f,%u,%u,%u,%u\r\n%i\n%i\n%i\n%i\n", 
-                        
-                -z_accel[20*accel_read_buffer_index],
-                 yaw_angle_8k , pitch_angle_8k , roll_angle_8k ,udb_cpu_load(),
-                 z_max_min ,
-                 max_gyro/328 ,record_number ++ ,
-                
-                -z_accel[20*accel_read_buffer_index+4],
-                
-                -z_accel[20*accel_read_buffer_index+8],
-                
-                -z_accel[20*accel_read_buffer_index+12],
-                
-                -z_accel[20*accel_read_buffer_index+16]
-               
-                        
-                        
-                        );
-
-				                
-			
-                }
-                else if ( KUFEN == 1 )
-                {
-                serial_output("%i\n%i\n%i\n%i\n%i\n", 
                  -z_accel[20*accel_read_buffer_index],
                 -z_accel[20*accel_read_buffer_index+1],
                 -z_accel[20*accel_read_buffer_index+2],
@@ -1463,8 +1500,7 @@ void send_imu_data(void)
                 -z_accel[20*accel_read_buffer_index+16],
                 -z_accel[20*accel_read_buffer_index+17],
                 -z_accel[20*accel_read_buffer_index+18],
-                -z_accel[20*accel_read_buffer_index+19]
-                        
+                -z_accel[20*accel_read_buffer_index+19]                       
                         
                         );
                 }
@@ -1473,7 +1509,7 @@ void send_imu_data(void)
         }
                        
 
-#endif // KUFEN
+#endif // KUFEN 4
                 
 #ifdef SPECTRAL_ANALYSIS_CONTINUOUS
             serial_output("%i,%i,%i,%.2f,%.2f,%.2f,%u,%u,%u,%i\r\n",
