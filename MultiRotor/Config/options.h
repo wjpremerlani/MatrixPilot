@@ -60,8 +60,8 @@
 // or if the wolf-pack is not jostled for more than 1 hour
 // do not select this option during new wolf-pac commissioning
 //
-#define BATTERY_SAVER
-#define LV_DETECTION
+//#define BATTERY_SAVER
+//#define LV_DETECTION
 //
 //
 //***************************************************************************************
@@ -87,7 +87,7 @@
                                     // you will also need to select a logging format
                                   // such as TEST_SLED or HELMET_IMU, for example
 //#define NORMAL_RUN // this one must be turned on for normal operation 100 hz
-#define LOG_RESIDUALS         // logs residual offsets between runs and during "turtle testing"
+//#define LOG_RESIDUALS         // logs residual offsets between runs and during "turtle testing"
                                 // also used for align gauge
 #define RESIDUAL_LOG_PERIOD 2  // 30 times per minute
 
@@ -100,12 +100,12 @@
 //      TURTLE_TESTING will report average force via residual logging
 //#define RECORD_OFFSETS        // record raw accelerometer data and verify residual gyro offsets
 // the following two options are presently used together
-//#define BUILD_OFFSET_TABLE    // builds gyro temperature compensation table
-//#define ACCEL_AND_GYRO_OFFSETS
+#define BUILD_OFFSET_TABLE    // builds gyro temperature compensation table
+#define ACCEL_AND_GYRO_OFFSETS
 
 // When using USE_PACKETIZED_TELEMERTY, baud will be 460800, and some 
 // non-printable characters are written out, as header bytes for packets.
-#define USE_PACKETIZED_TELEMERTY
+//#define USE_PACKETIZED_TELEMERTY
 
 
 // the following are special logging options
@@ -115,7 +115,7 @@
 //#define SERIAL_PRIORITY
 //#define TEST_SLED // set logging Hz to 200 start at 15
 //#define KUFEN 4 // 4,000 samples per second kufen option
-#define KUFEN 1 // 1,000 samples per second kufen option
+//#define KUFEN 1 // 1,000 samples per second kufen option
 //#define HELMET_IMU // set logging Hz to 200, start to 15 and stop to 165
 //#define DRIFT_RESEARCH
 
@@ -134,7 +134,7 @@
 
 
 // set the logger hertz, allowable values are 1,2,4,5,10,20,25,40,50,100 or 200
-#define LOGGER_HZ	200
+#define LOGGER_HZ	100
 #define HEADER_HZ	20          // records per second during header logging
 #define SLIDE_DET_HZ	200     // computations per second to detect beginning of a run
 //#define TILT_STOP_DELAY 10      // delay in seconds to allow for a roll over
@@ -351,7 +351,7 @@
 #define SERIAL_NUMBERD1	1
 #define SERIAL_NUMBERD2	0
 #define SERIAL_NUMBERD3 1
-#define ACCEL_RANGE         8
+#define ACCEL_RANGE         16
 #define GYRO_RANGE	    1000
 #define LOG_EULER
 #include "options_LUGE7_SN101.h"
@@ -364,7 +364,7 @@
 #define SERIAL_NUMBERD1	1
 #define SERIAL_NUMBERD2	0
 #define SERIAL_NUMBERD3 2
-#define ACCEL_RANGE         8
+#define ACCEL_RANGE         16
 #define GYRO_RANGE	    1000
 #define LOG_EULER
 #include "options_LUGE7_SN102.h"
@@ -377,7 +377,7 @@
 #define SERIAL_NUMBERD1	1
 #define SERIAL_NUMBERD2	0
 #define SERIAL_NUMBERD3 3
-#define ACCEL_RANGE         8
+#define ACCEL_RANGE         16
 #define GYRO_RANGE	    1000
 #define LOG_EULER
 #include "options_LUGE7_SN103.h"
@@ -390,7 +390,7 @@
 #define SERIAL_NUMBERD1	1
 #define SERIAL_NUMBERD2	0
 #define SERIAL_NUMBERD3 4
-#define ACCEL_RANGE         8
+#define ACCEL_RANGE         16
 #define GYRO_RANGE	    1000
 #define LOG_EULER
 #include "options_LUGE7_SN104.h"
@@ -403,7 +403,7 @@
 #define SERIAL_NUMBERD1	1
 #define SERIAL_NUMBERD2	0
 #define SERIAL_NUMBERD3 5
-#define ACCEL_RANGE         8
+#define ACCEL_RANGE         16
 #define GYRO_RANGE	    1000
 #define LOG_EULER
 #include "options_LUGE7_SN105.h"
@@ -416,7 +416,7 @@
 #define SERIAL_NUMBERD1	1
 #define SERIAL_NUMBERD2	0
 #define SERIAL_NUMBERD3 6
-#define ACCEL_RANGE         8
+#define ACCEL_RANGE         16
 #define GYRO_RANGE	    1000
 #define LOG_EULER
 #include "options_LUGE7_SN106.h"
@@ -429,7 +429,7 @@
 #define SERIAL_NUMBERD1	1
 #define SERIAL_NUMBERD2	0
 #define SERIAL_NUMBERD3 7
-#define ACCEL_RANGE         8
+#define ACCEL_RANGE         16
 #define GYRO_RANGE	    1000
 #define LOG_EULER
 #include "options_LUGE7_SN107.h"
@@ -442,7 +442,7 @@
 #define SERIAL_NUMBERD1	1
 #define SERIAL_NUMBERD2	0
 #define SERIAL_NUMBERD3 8
-#define ACCEL_RANGE         8
+#define ACCEL_RANGE         16
 #define GYRO_RANGE	    1000
 #define LOG_EULER
 #include "options_LUGE7_SN108.h"
@@ -455,7 +455,7 @@
 #define SERIAL_NUMBERD1	1
 #define SERIAL_NUMBERD2	0
 #define SERIAL_NUMBERD3 9
-#define ACCEL_RANGE         8
+#define ACCEL_RANGE         16
 #define GYRO_RANGE	    1000
 #define LOG_EULER
 #include "options_LUGE7_SN109.h"
