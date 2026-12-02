@@ -5,7 +5,7 @@
 
 // used in LUGE7_SN109 partition size 64
 
-//#define X_CROSS_COUPLING 0
+#define X_CROSS_COUPLING 30
 #define Y_CROSS_COUPLING 0
 #define Z_CROSS_COUPLING 0
 
@@ -276,7 +276,7 @@ const struct gyro_offset_table_entry gyro_offset_table[] = {
 
 #define ACCEL_TABLE_ORIGIN ( -12061)
 
-int16_t accel_residual_offset[] = { 0 , 0 , 0 } ; 
+int16_t accel_residual_offset[] = { -9,-6,-12 } ; 
 
 const struct gyro_offset_table_entry accel_offset_table[] = {
 {0,0,0},

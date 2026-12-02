@@ -7,10 +7,10 @@
 #define CALIBRATIONX	1.0134
 #define CALIBRATIONY	1.0134
 #define CALIBRATIONZ	1.0134
-#define CALIB_GRAVITY	4096
-#define CAL_GRAV_X	4108
-#define CAL_GRAV_Y	4105
-#define CAL_GRAV_Z	4074
+#define CALIB_GRAVITY	2048
+#define CAL_GRAV_X 2053
+#define CAL_GRAV_Y 2051
+#define CAL_GRAV_Z 2037
 
 #endif	/* options_LUGE7_SN101_H */
 
