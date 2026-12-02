@@ -19,7 +19,7 @@
 //#define LUGE7_SN088
 //#define LUGE7_SN089
 
-//#define LUGE7_SN101
+#define LUGE7_SN101
 //#define LUGE7_SN102
 //#define LUGE7_SN103
 //#define LUGE7_SN104
@@ -27,7 +27,7 @@
 //#define LUGE7_SN106
 //#define LUGE7_SN107
 //#define LUGE7_SN108 
-#define LUGE7_SN109
+//#define LUGE7_SN109
 
 //#define LUGE7_SN110
 //#define LUGE7_SN111
