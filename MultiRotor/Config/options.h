@@ -60,8 +60,8 @@
 // or if the wolf-pack is not jostled for more than 1 hour
 // do not select this option during new wolf-pac commissioning
 //
-//#define BATTERY_SAVER
-//#define LV_DETECTION
+#define BATTERY_SAVER
+#define LV_DETECTION
 //
 //
 //***************************************************************************************
@@ -105,7 +105,7 @@
 
 // When using USE_PACKETIZED_TELEMERTY, baud will be 460800, and some 
 // non-printable characters are written out, as header bytes for packets.
-#define USE_PACKETIZED_TELEMERTY
+//#define USE_PACKETIZED_TELEMERTY
 
 
 // the following are special logging options
@@ -134,7 +134,7 @@
 
 
 // set the logger hertz, allowable values are 1,2,4,5,10,20,25,40,50,100 or 200
-#define LOGGER_HZ	100
+#define LOGGER_HZ	1
 #define HEADER_HZ	20          // records per second during header logging
 #define SLIDE_DET_HZ	200     // computations per second to detect beginning of a run
 //#define TILT_STOP_DELAY 10      // delay in seconds to allow for a roll over
