@@ -11,10 +11,10 @@ extern int __C30_UART;
 int __attribute__((__weak__, __section__(".libc")))
 write(int handle, void *buffer, unsigned int len) 
 {
-#if defined(BATTERY_SAVER)
+#if defined(VOLTAGE_HIBERNATE)
 	// The C library routes printf(), puts() and putchar() through this
 	// function, and the code below seizes UART1 the first time it is called.
-	// On the boards that define BATTERY_SAVER, U1RX is RF2, which supplies
+	// On the boards that define VOLTAGE_HIBERNATE, U1RX is RF2, which supplies
 	// the pull up for the battery sense input, so enabling UART1 would take
 	// RF2 back as an input, float that supply, and shut the board down.
 	// Console output is swallowed here so that no future printf() can do it.

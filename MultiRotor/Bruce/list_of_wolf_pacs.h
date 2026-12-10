@@ -1,3 +1,19 @@
+// hibernation triggering options and values
+// specify values in seconds, note that an = sign is not needed
+// to turn on an option, simply change //#define to #define
+
+// no-jostle based hibernation
+// hibernation is triggered if there is not any jostling for the specified time period
+//#define JOSTLE_HIBERNATE_DELAY 5400 // 1.5 hours
+
+// forced hibernation
+// hibernation is triggered no matter what, after the specified delay
+//#define AUTO_HIBERNATE_DELAY 28800 // 8 hours
+
+// hibernation is triggered based on battery voltage
+// no delay specification is needed
+//#define VOLTAGE_HIBERNATE
+
 // list of wolf_pacs, select one for programming by uncommenting its line
 //
 //#define LUGE7_SN050
@@ -19,7 +35,7 @@
 //#define LUGE7_SN088
 //#define LUGE7_SN089
 
-#define LUGE7_SN101
+//#define LUGE7_SN101
 //#define LUGE7_SN102
 //#define LUGE7_SN103
 //#define LUGE7_SN104
@@ -127,5 +143,5 @@
 //#define LUGE7_SN197
 //#define LUGE7_SN198
 //#define LUGE7_SN199
-//#define LUGE7_SN200
+#define LUGE7_SN200
 

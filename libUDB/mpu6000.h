@@ -148,7 +148,7 @@
 #define WHOAMI_ICM_20689		0x98
 #define WHOAMI_ICM_20600		0x11
 
-#if !defined(BATTERY_SAVER) // see mpu6000.c: needs the libc console on UART1
+#if !defined(VOLTAGE_HIBERNATE) // see mpu6000.c: needs the libc console on UART1
 void MPU6000_print(void);
 #endif
 

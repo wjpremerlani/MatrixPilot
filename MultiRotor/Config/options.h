@@ -54,19 +54,6 @@
 
 
 
-//****************************************************************************************
-//
-// BATTERY_SAVER will shut down and hibernate if the battery voltage is low
-// or if the wolf-pack is not jostled for more than 1 hour
-// do not select this option during new wolf-pac commissioning
-//
-//#define BATTERY_SAVER
-//#define LV_DETECTION
-//
-//
-//***************************************************************************************
-
-
 #define CONING_CORRECTION
 #define CONING_CORRECTION_IN_RMAT
 
@@ -135,7 +122,8 @@
 
 // set the logger hertz, allowable values are 1,2,4,5,10,20,25,40,50,100 or 200
 #define LOGGER_HZ	100
-#define HEADER_HZ	20          // records per second during header logging
+//#define HEADER_HZ	20          // records per second during header logging
+#define HEADER_HZ	40          // records per second during header logging
 #define SLIDE_DET_HZ	200     // computations per second to detect beginning of a run
 //#define TILT_STOP_DELAY 10      // delay in seconds to allow for a roll over
 #define TILT_STOP_DELAY 1      // delay in seconds to allow for a roll over

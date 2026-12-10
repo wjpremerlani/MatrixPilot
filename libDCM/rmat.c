@@ -247,6 +247,7 @@ boolean signal_jostle = 0 ;
 extern int16_t rmat_16[] ;
 
 uint16_t no_jostle_count = 0 ;
+uint16_t jostle_checks = 0 ;
 
 static inline void read_gyros(void)
 {
@@ -292,6 +293,7 @@ static inline void read_gyros(void)
 			}
 	if ( check_for_jostle == 1 )
     {
+        jostle_checks ++ ;
         total_samples = _total_samples ;
         
         // compute the average of the sum of the squares of the signals

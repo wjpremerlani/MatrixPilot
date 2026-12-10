@@ -722,10 +722,10 @@ void __attribute__((interrupt, no_auto_psv)) _INT3Interrupt(void)
 #endif
 
 // Used for debugging:
-// Not available on the boards that define BATTERY_SAVER: the printf() pulls
+// Not available on the boards that define VOLTAGE_HIBERNATE: the printf() pulls
 // in the C library console, which would seize UART1 and take RF2 away from
 // the battery sense pull up supply.
-#if !defined(BATTERY_SAVER)
+#if !defined(VOLTAGE_HIBERNATE)
 void MPU6000_print(void)
 {
 	printf("%06u axyz %06i %06i %06i gxyz %06i %06i %06i t %u\r\n",

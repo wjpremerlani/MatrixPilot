@@ -126,7 +126,7 @@ int main (void)
 	udb_init() ;
 	dcm_init() ;
 
-#ifdef BATTERY_SAVER 
+#ifdef VOLTAGE_HIBERNATE 
     // The RD8 pin has no internal weak pull up available. An external pull up 
     // on RD8 is instead powered from RF2 (U1RX), which is repurposed as a 3.3V
     // output.  This section must stay after mcu_init(), because that function

@@ -562,7 +562,7 @@ void send_spectral_data(void)
 		}
 		else
 		{	
-			header_line = 22 ;
+			header_line = 44 ;
 		}
 		start_log = 0 ;
 		logging_on = 1 ;
@@ -613,7 +613,7 @@ void send_imu_data(void)
 		}
 		else
 		{	
-			header_line = 22 ;
+			header_line = 44 ;
 		}
 		start_log = 0 ;
 		logging_on = 1 ;
@@ -654,7 +654,7 @@ void send_imu_data(void)
 		header_line ++ ;
 		switch ( header_line ) {
 		
-		case 2:
+		case 4:
 			{
 #ifndef NAME
 #ifdef HELMET_IMU
@@ -668,7 +668,7 @@ void send_imu_data(void)
 #endif
 			}
 			break ;
-		case 3:
+		case 6:
 			{
 				serial_output(DATE);
                 serial_output("%u MIPS\n",MIPS);
@@ -684,12 +684,12 @@ void send_imu_data(void)
  
 			}
 			break;
-		case 4:
+		case 8:
 			{
 				serial_output("Measurements expressed in north-east-down body frame.\n") ;
 			}
 			break ;	
-		case 5:
+		case 10:
 			{
 #ifdef LOG_RATE
 				serial_output("gyro rate version\r\n");
@@ -710,7 +710,7 @@ void send_imu_data(void)
 #endif // LOG_PITCH_AND_TWO_FORCES
 			}
 			break ;
-		case 6:
+		case 12:
 			{
 #ifndef HELMET_IMU
 				serial_output("Specific forces in ft/s^2.\n") ;
@@ -719,7 +719,7 @@ void send_imu_data(void)
 #endif // HELMET_IMU
 			}
 			break ;	
-		case 7:
+		case 14:
 			{
 #ifndef HELMET_IMU
 				serial_output("Gyro data is reported in degrees per second.\n");
@@ -728,22 +728,22 @@ void send_imu_data(void)
 #endif
 			}
 			break ;	
-		case 8:
+		case 16:
 			{
 				serial_output( BOARD );
 			}
 		break ;
-		case 9:
+		case 17:
 			{
 				serial_output( "Accelerometer range is %i times gravity.\n" , ACCEL_RANGE ) ;
 			}
 			break ;
-		case 10:
+		case 18:
 			{
 				serial_output( "Gyro range is %i deg/sec.\n" , GYRO_RANGE ) ;
 			}
 			break ;
-		case 12:
+		case 19:
 			{
 #ifndef HELMET_IMU
 				serial_output("Gyro calibrations are x=%6.4f, y=%6.4f, z=%6.4f.\n", 
@@ -751,7 +751,7 @@ void send_imu_data(void)
 #endif // HELMET_IMU
 			}
 			break ;
-		case 14:
+		case 20:
             {
 #ifndef HELMET_IMU
                 
@@ -761,7 +761,7 @@ void send_imu_data(void)
 #endif // HELMET_IMU                
             }
 			break ;
-        case 15:
+        case 21:
             {
 #ifndef HELMET_IMU
                
@@ -770,12 +770,12 @@ void send_imu_data(void)
 #endif // HELMET_IMU
             }
             break ;
-		case 16:
+		case 22:
 			{
 				serial_output("Tilt start angle = %i deg, stop = %i deg.\n", TILT_START , TILT_STOP);
 			}
 			break ;
-		case 18:
+		case 23:
 			{
 #ifndef HELMET_IMU
 				serial_output( "Accel offsets are x=%i, y=%i, z=%i.\n",
@@ -786,7 +786,7 @@ void send_imu_data(void)
 #endif // HELMET_IMU
 			}
 			break;
-		case 19:
+		case 24:
 			{
 #ifndef HELMET_IMU
 				serial_output( "Accel calibrations are x=%i, y=%i, z=%i\n",
@@ -797,7 +797,7 @@ void send_imu_data(void)
 #endif // HELMET_IMU
 			}
 			break;
-		case 20:
+		case 25:
 			{
 #if  ( KUFEN == 4 )
                 serial_output("*--> Kufen logging at 4000 Hz <--*\n");
@@ -808,9 +808,46 @@ void send_imu_data(void)
 
 			}
 			break;
-		case 21:
+		case 26:
 			{
 				serial_output(FILTERING);
+				
+			}
+			break;
+#ifdef JOSTLE_HIBERNATE_DELAY		
+            case 28:
+            {
+               serial_output("Jostle hibernate delay = %i seconds.\n", JOSTLE_HIBERNATE_DELAY ) ;
+            }
+            break ;
+#endif // JOSTLE_HIBERNATE_DELAY
+            
+#ifdef AUTO_HIBERNATE_DELAY
+            
+            case 30 :
+            {
+               serial_output("Auto hibernate delay = %i seconds.\n", AUTO_HIBERNATE_DELAY ) ;
+                
+            }
+            break ;
+            
+#endif // AUTO_HIBERNATE_DELAY
+            
+
+ 
+            
+#ifdef VOLTAGE_HIBERNATE
+            
+            case 32:
+            {
+                serial_output ( "Low voltage hibernate is turned on.\n"  );
+            }
+            break ;
+            
+#endif // 
+            
+            case 34 :
+            {
 #ifndef ALWAYS_LOG
 #ifndef USE_PACKETIZED_TELEMERTY
 #if (EULER_GUI==1)
@@ -822,10 +859,11 @@ void send_imu_data(void)
 #endif // EULER_GUI
 #endif
 #endif // ALWAYS_LOG
-				
-			}
-			break;
-		case 23:
+            }
+            break ;
+
+            
+        case 46:
 			{
 #ifdef LOG_IMU_WP1
 				// initialize the unwrapping of yaw angle
@@ -970,7 +1008,7 @@ void send_imu_data(void)
 #endif //BUILD_OFFSET_TABLE
 			}
 			break ;	
-        case 24 :
+        case 48 :
               
             
             start_residuals = 1 ;

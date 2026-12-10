@@ -11,8 +11,8 @@ extern int __C30_UART;
 int __attribute__((__weak__, __section__(".libc")))
 read(int handle, void *buffer, unsigned int len)
 {
-#if defined(BATTERY_SAVER)
-	// See write.c: on the boards that define BATTERY_SAVER, UART1 must stay
+#if defined(VOLTAGE_HIBERNATE)
+	// See write.c: on the boards that define VOLTAGE_HIBERNATE, UART1 must stay
 	// disabled, because U1RX is RF2 and supplies the battery sense pull up.
 	// Report end of file instead of seizing the UART.
 	(void)handle;

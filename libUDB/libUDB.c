@@ -131,15 +131,19 @@ extern uint16_t no_jostle_count ;
 int16_t number_of_zeros = 0 ;
 boolean is_even = true ;
 uint16_t battery_counter = 0 ;
+boolean hibernate_jostle = false ;
+boolean hibernate_auto = false ;
+boolean hibernate_voltage = false ;
+extern uint16_t jostle_checks ;
 
 void udb_run(void)
 {
-#ifdef BATTERY_SAVER
+
     // Wait for 1 second after boot before starting to test the battery sensor pin
     static boolean boot_settled = false;
     if ( udb_heartbeat_counter > HEARTBEAT_HZ ) boot_settled = true;
     
-#ifdef LV_DETECTION
+#ifdef VOLTAGE_HIBERNATE 
     
     {
         if ( battery_counter ++ == HEARTBEAT_HZ)
@@ -170,10 +174,26 @@ void udb_run(void)
             is_even = ! is_even ;
         }
     }
+    if (number_of_zeros > NEEDED_ZEROS) {
+        hibernate_voltage = true ;
+    }
     
+#endif 
+
+#ifdef JOSTLE_HIBERNATE_DELAY 
+    if(no_jostle_count > JOSTLE_HIBERNATE_DELAY/2 ){
+        hibernate_jostle = true ;
+    }
+#endif // JOSTLE_HIBERNATE_DELAY
     
-#endif
-    if ( ( no_jostle_count > MAX_NO_JOSTLE ) || (number_of_zeros > NEEDED_ZEROS) ) {
+#ifdef AUTO_HIBERNATE_DELAY 
+    if (jostle_checks > AUTO_HIBERNATE_DELAY /2 )
+    {
+        hibernate_auto = true ;
+    }
+#endif // 
+
+    if ( hibernate_auto || hibernate_jostle || hibernate_voltage ) {
         SRbits.IPL = 7; // turn off the interrupts
         delay_us(100); // wait for any in-progress communications to stop
         gyro_sleep(); // turn off the gyros
@@ -202,7 +222,6 @@ void udb_run(void)
         // We should never get here, but if we do, don't leave
         while(1);
     }
-#endif
     // pause cpu counting timer while not in an ISR
     indicate_loading_main;
     Idle();
