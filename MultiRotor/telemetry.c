@@ -318,7 +318,7 @@ void send_residual_data(void)
 	if ( start_residuals == 1)
 	{
 		start_residuals = 0 ;
-		serial_output("\r\n\r\nimu_temp_yy,calibrating_yy,x_force_yy,y_force_yy,z_force_yy,x_rate16_yy,y_rate16_yy,z_rate16_yy,rms_rate16_yy,x_flt16_yy,y_flt16_yy,z_flt16_yy,net_dev_yy,tilt_adj(degs)_yy,pending_uploads_yy\r\n") ;
+		serial_output("\n\nimu_temp_yy,calibrating_yy,x_force_yy,y_force_yy,z_force_yy,x_rate16_yy,y_rate16_yy,z_rate16_yy,rms_rate16_yy,x_flt16_yy,y_flt16_yy,z_flt16_yy,net_dev_yy,tilt_adj(degs)_yy,pending_uploads_yy,time_yy\n") ;
     }
 	else
 	{
@@ -661,7 +661,7 @@ void send_imu_data(void)
                 serial_output("SN%i%i%i ", SERIAL_NUMBERD1 , SERIAL_NUMBERD2 , SERIAL_NUMBERD3 ) ;
 
 #else
-				serial_output("WOLF-PAC SN%i%i%i IMU ", SERIAL_NUMBERD1 , SERIAL_NUMBERD2 , SERIAL_NUMBERD3 ) ;
+				serial_output("\nWOLF-PAC SN%i%i%i IMU ", SERIAL_NUMBERD1 , SERIAL_NUMBERD2 , SERIAL_NUMBERD3 ) ;
 #endif // HELMET_IMU
 #else
 				serial_output("WOLF-PAC SN%i%i%i IMU, assigned to %s, ", SERIAL_NUMBERD1 , SERIAL_NUMBERD2 , SERIAL_NUMBERD3, NAME ) ;
@@ -755,7 +755,7 @@ void send_imu_data(void)
             {
 #ifndef HELMET_IMU
                 
-                serial_output("Gyro strain offsets are x=%i, y=%i, z=%i.\r\nZ->X cross coupling = %i.\n",
+                serial_output("Gyro strain offsets are x=%i, y=%i, z=%i.\nZ->X cross coupling = %i.\n",
                         residual_offset[0] , residual_offset[1] , residual_offset[2] , cross_coupling
                         );
 #endif // HELMET_IMU                
@@ -931,7 +931,7 @@ void send_imu_data(void)
            serial_output("\r\nx_force_xx,y_force_xx,z_force_xx,yaw_xx,pitch_xx,roll_xx,yaw_rate_xx,max_gyro_pct_xx,cpu_xx,seq_no_xx,tmptur_xx,rpe_x,rpe_y,rpe_z\r\n");                         
 #else
 #ifdef NOT_BOTH
-           serial_output("\r\nx_force_xx,y_force_xx,z_force_xx,yaw_xx,pitch_xx,roll_xx,yaw_rate_xx,max_gyro_pct_xx,cpu_xx,seq_no_xx,tmptur_xx\r\n");              
+           serial_output("\nx_force_xx,y_force_xx,z_force_xx,yaw_xx,pitch_xx,roll_xx,yaw_rate_xx,max_gyro_pct_xx,cpu_xx,seq_no_xx,tmptur_xx,time_xx\n");              
 #else
            serial_output("\r\nx_force_xx,y_force_xx,z_force_xx,yaw_xx,pitch_xx,roll_xx,yaw_rate_xx,x_force_ns_xx,y_force_ns_xx,seq_no_xx,tmptur_xx\r\n");              
 #endif // NOT_BOTH

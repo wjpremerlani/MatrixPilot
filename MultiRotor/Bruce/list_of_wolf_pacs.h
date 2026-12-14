@@ -8,7 +8,7 @@
 
 // forced hibernation
 // hibernation is triggered no matter what, after the specified delay
-//#define AUTO_HIBERNATE_DELAY 28800 // 8 hours
+#define AUTO_HIBERNATE_DELAY 28800 // 8 hours
 
 // hibernation is triggered based on battery voltage
 // no delay specification is needed
@@ -35,7 +35,7 @@
 //#define LUGE7_SN088
 //#define LUGE7_SN089
 
-//#define LUGE7_SN101
+#define LUGE7_SN101
 //#define LUGE7_SN102
 //#define LUGE7_SN103
 //#define LUGE7_SN104
@@ -143,5 +143,5 @@
 //#define LUGE7_SN197
 //#define LUGE7_SN198
 //#define LUGE7_SN199
-#define LUGE7_SN200
+//#define LUGE7_SN200
 

@@ -49,7 +49,7 @@
 //#define DATE "Wolf_pac_2 , firmware 7.2, 8/07/2026\r\n"
 // 7.2 : fast blink ; 2 hz blinking with nothing pending, 1/2 Hz with pending
 
-#define DATE "Wolf_pac_2 , firmware 8.0, 11/29/2026\r\n"
+#define DATE "Wolf_pac_2 , firmware 8.0, 11/29/2026\n"
 // 8.0 : low voltage detection shut down
 
 
@@ -58,13 +58,13 @@
 #define CONING_CORRECTION_IN_RMAT
 
 #ifdef CONING_CORRECTION
-#define MINI5 "UDBmini5 hardware, 8000 Hz sampling.\r\n"
-#define MINI6 "UDBmini6 hardware, 8000 Hz sampling.\r\n"
-#define LUGE7 "UDBluge7 hardware, 8000 Hz sampling.\r\n"
+#define MINI5 "UDBmini5 hardware, 8000 Hz sampling.\n"
+#define MINI6 "UDBmini6 hardware, 8000 Hz sampling.\n"
+#define LUGE7 "UDBluge7 hardware, 8000 Hz sampling.\n"
 #else
-#define MINI5 "UDBmini5 hardware, 200 Hz sampling.\r\n"
-#define MINI6 "UDBmini6 hardware, 200 Hz sampling.\r\n"
-#define LUGE7 "UDBluge7 hardware, 200 Hz sampling.\r\n"
+#define MINI5 "UDBmini5 hardware, 200 Hz sampling.\n"
+#define MINI6 "UDBmini6 hardware, 200 Hz sampling.\n"
+#define LUGE7 "UDBluge7 hardware, 200 Hz sampling.\n"
 #endif // CONING_CORRECTION
 
 
@@ -2315,7 +2315,7 @@
 #define FILTERING "Data is not filtered.\r\n"
 #else
 #ifdef CONING_CORRECTION
-#define FILTERING "Reported force data is computed from blocks of 20 samples taken at 4000 Hz.\r\n"
+#define FILTERING "Reported force data is computed from blocks of 20 samples taken at 4000 Hz.\n"
 #else
 #define FILTERING "Force data is filtered by averaging pairs of 200 Hz samples.\r\n"
 #endif // CONING_CORRECTION
