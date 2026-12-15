@@ -482,6 +482,16 @@ int16_t gplane_ns[3];
 
 extern int16_t xaccel_no_scull , yaccel_no_scull , zaccel_no_scull ;
 
+uint32_t afsq = 0 ;
+// MINSQR AND MAXSQR correspond to (sqrt(2)/2)*g and sqrt(2)*g
+// and define the limits of the magnitude of the accelerometer vector
+// within which it is used to determine tilt
+// otherwise tilt is assumed to be 0
+#define MINSQR ((uint32_t)(((uint32_t)CALIB_GRAVITY)*((uint32_t)CALIB_GRAVITY)))/8 
+#define MAXSQR ((uint32_t)(((uint32_t)CALIB_GRAVITY)*((uint32_t)CALIB_GRAVITY)))/2 
+
+        
+
 inline void read_accel(void)
 {
 
@@ -551,9 +561,27 @@ inline void read_accel(void)
 	}
 	else
 	{
-		aero_force_filtered[0].WW += (((int32_t)aero_force[0])<<10)-((aero_force_filtered[0].WW)>>6);
-		aero_force_filtered[1].WW += (((int32_t)aero_force[1])<<10)-((aero_force_filtered[1].WW)>>6);
-		aero_force_filtered[2].WW += (((int32_t)aero_force[2])<<10)-((aero_force_filtered[2].WW)>>6);
+        afsq = (uint32_t)((int32_t)aero_force[0])*((int32_t)aero_force[0])+
+              (uint32_t)((int32_t)aero_force[1])*((int32_t)aero_force[1]) +
+                (uint32_t)((int32_t)aero_force[2])*((int32_t)aero_force[2]) ;
+        
+        // if the magnitude of aero_force vector is within limits, proceed
+        // to filter it for the tilt computation, otherwise feed level to the filter
+        if ((afsq>MINSQR)&&(afsq<MAXSQR))
+        {
+        
+            aero_force_filtered[0].WW += (((int32_t)aero_force[0])<<10)-((aero_force_filtered[0].WW)>>6);
+            aero_force_filtered[1].WW += (((int32_t)aero_force[1])<<10)-((aero_force_filtered[1].WW)>>6);
+            aero_force_filtered[2].WW += (((int32_t)aero_force[2])<<10)-((aero_force_filtered[2].WW)>>6);
+        }
+        else
+        {
+            aero_force_filtered[0].WW += -((aero_force_filtered[0].WW)>>6);
+            aero_force_filtered[1].WW += -((aero_force_filtered[1].WW)>>6);
+            aero_force_filtered[2].WW += (((int32_t)-CALIB_GRAVITY/2)<<10)-((aero_force_filtered[2].WW)>>6);
+          
+        }
+       
 	}
 
 
