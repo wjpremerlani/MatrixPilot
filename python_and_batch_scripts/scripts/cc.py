@@ -22,7 +22,9 @@ global heading_start , yaw_threshold
 start_threshold = 15.0 # roll angle to detect the start of a curve
 peak_threshold = 20.0 # roll angle to confirm a curve
 yaw_threshold = 7.5
-roll_ratio = 0.1 # value of roll/roll_max needed to detect end of curve
+#roll_ratio = 0.1 # value of roll/roll_max needed to detect end of curve
+roll_ratio = 0.17 # value of roll/roll_max needed to detect end of curve
+
 mark_number = 0
 mark_state = 0
 
