@@ -624,12 +624,15 @@ efd_recorded = False
 distance_at_efc = 50.0 #insurance against bugs
 
 
+global cfcd  # cleared first curve based on distance
+cfcd = False
 def two_phase_roll_update_timing_marks(write_requests, roll_rate , roll_out , heading , distance ):
     global mark_state, mark_number, new_distance , distance_origin , line_origin , velocity , line_number , yaw_rate_start , yaw_rate_end , number_of_marks
     global roll_max , roll_ratio , peak_threshold , end_threshold
     global minimum_curve , curve_timer , heading_start , yaw_threshold
     global minimum_distance
     global distance_at_efc , efd_recorded
+    global cfcd
     if ( args.curves ):
         if mark_number == number_of_marks:
             return
@@ -668,6 +671,8 @@ def two_phase_roll_update_timing_marks(write_requests, roll_rate , roll_out , he
         else:
             yaw_flag = -2.2
         if ( distance - distance_at_efc > minimum_distance ) :
+            cfcd = True
+        if ( cfcd ) :
             distance_flag = 12.7
         else:
             distance_flag = -2.7
@@ -676,7 +681,7 @@ def two_phase_roll_update_timing_marks(write_requests, roll_rate , roll_out , he
         except:
             pass
 
-        if (abs(roll_out) < roll_ratio*roll_max ) and ( np.sign(roll_out) != np.sign(roll_rate)) and ( roll_max > peak_threshold ) and (abs(heading - heading_start) > yaw_threshold ) and ( distance- distance_at_efc > minimum_distance ):
+        if (abs(roll_out) < roll_ratio*roll_max ) and ( np.sign(roll_out) != np.sign(roll_rate)) and ( roll_max > peak_threshold ) and (abs(heading - heading_start) > yaw_threshold ) and ( cfcd ):
             mark_state = 0
             if ( write_requests ==1 ):
                 write_new_mark()
