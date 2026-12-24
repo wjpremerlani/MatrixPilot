@@ -48,8 +48,8 @@ start_threshold = 15.0 # roll angle to detect the start of a curve
 peak_threshold = 20.0 # roll angle to confirm a curve
 #yaw_threshold = 15.0 # minimum change in heading to start checking for the curve end
 yaw_threshold = 7.5
-#roll_ratio = 0.1 # value of roll/roll_max needed to detect end of curve
-roll_ratio = 0.17 # for yangquing
+roll_ratio = 0.1 # value of roll/roll_max needed to detect end of curve
+#roll_ratio = 0.17 # for yangquing
 yaw_rate_start = 10.0
 yaw_rate_end = 3.0
 #
@@ -3047,6 +3047,7 @@ def build_arg_parser():
     parser.add_argument('-d0','--d0', help="distance from pull to first timeing eye in feet")
     parser.add_argument('-d1','--d1', help="distance from pull to second timeing eye in feet")
     parser.add_argument('-fcl','--fcl', help="first curve length in feet")
+    parser.add_argument('-rr','--rr', help="roll_ratio default override, end curve only if roll<roll_max*roll_ratio")
     
     return parser
 
@@ -3099,6 +3100,9 @@ if __name__ == "__main__":
         minimum_distance = float(args.fcl)
     else:
         minimum_distance = 0.0
+
+    if args.rr :
+        roll_ratio = float(args.rr)
 
     if args.yaw_offset:
         yaw_offset = float(args.yaw_offset)

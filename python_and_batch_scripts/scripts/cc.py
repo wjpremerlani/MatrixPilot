@@ -22,8 +22,8 @@ global heading_start , yaw_threshold
 start_threshold = 15.0 # roll angle to detect the start of a curve
 peak_threshold = 20.0 # roll angle to confirm a curve
 yaw_threshold = 7.5
-#roll_ratio = 0.1 # value of roll/roll_max needed to detect end of curve
-roll_ratio = 0.17 # value of roll/roll_max needed to detect end of curve
+roll_ratio = 0.1 # value of roll/roll_max needed to detect end of curve
+#roll_ratio = 0.17 # value of roll/roll_max needed to detect end of curve
 
 mark_number = 0
 mark_state = 0
@@ -248,6 +248,7 @@ def build_arg_parser():
     parser.add_argument('-log', '--log' , action = 'store_true' , help="append result to a log file")
     parser.add_argument('-debug', '--debug' , action = 'store_true' , help="print debuggng output")
     parser.add_argument('-fcl','--fcl', help="first curve length in feet")
+    parser.add_argument('-rr','--rr', help="roll_ratio default override, end curve only if roll<roll_max*roll_ratio")
     
     
     return parser
@@ -257,6 +258,9 @@ global minimum_distance
 if __name__ == "__main__":
     parser = build_arg_parser()
     args = parser.parse_args()
+
+    if args.rr :
+        roll_ratio = float(args.rr)
     if args.fcl :
         minimum_distance = float(args.fcl)
     else :
