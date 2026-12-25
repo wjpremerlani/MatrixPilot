@@ -14,6 +14,18 @@
 // no delay specification is needed
 //#define VOLTAGE_HIBERNATE
 
+// options for on-chip accelerometer digital low pass filtering for clipping mitigation
+// uncomment exactly one choice
+
+//#define ACC_FILTERING BITS_DLPF_CFG_256HZ_NOLPF2  
+//#define ACC_FILTERING BITS_DLPF_CFG_188HZ         
+//#define ACC_FILTERING BITS_DLPF_CFG_98HZ          
+//#define ACC_FILTERING BITS_DLPF_CFG_42HZ          
+//#define ACC_FILTERING BITS_DLPF_CFG_20HZ          
+//#define ACC_FILTERING BITS_DLPF_CFG_10HZ          
+#define ACC_FILTERING BITS_DLPF_CFG_5HZ           
+//#define ACC_FILTERING BITS_DLPF_CFG_2100HZ_NOLPF  
+
 // list of wolf_pacs, select one for programming by uncommenting its line
 //
 //#define LUGE7_SN050
