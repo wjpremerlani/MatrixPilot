@@ -101,9 +101,9 @@
 //#define SPECTRAL_ANALYSIS_CONTINUOUS // also known as the fire hose, define SERIAL_PRIORITY
 //#define SERIAL_PRIORITY
 //#define TEST_SLED // set logging Hz to 200 start at 15
-#define KUFEN 4 // 4,000 samples per second kufen option
+//#define KUFEN 4 // 4,000 samples per second kufen option
 //#define KUFEN 1 // 1,000 samples per second kufen option
-#define KUFEN_TILT_OVERRIDE // don't use 25/90, use normal production
+//#define KUFEN_TILT_OVERRIDE // don't use 25/90, use normal production
 //#define HELMET_IMU // set logging Hz to 200, start to 15 and stop to 165
 //#define DRIFT_RESEARCH
 
@@ -122,7 +122,11 @@
 
 
 // set the logger hertz, allowable values are 1,2,4,5,10,20,25,40,50,100 or 200
+#ifdef KUFEN
 #define LOGGER_HZ	200
+#else
+#define LOGGER_HZ	100
+#endif // KUFEN
 //#define HEADER_HZ	20          // records per second during header logging
 #define HEADER_HZ	40          // records per second during header logging
 #define SLIDE_DET_HZ	200     // computations per second to detect beginning of a run
@@ -132,7 +136,7 @@
 //#define TILT_START	30          // tilt angle to start for Kufen or HelmetImu
 #define TILT_STOP	60          // normal tilt angle threshold in degrees to stop recording a run
 //#ifdef KUFEN
-#if ( KUFEN == 4 )
+#ifdef KUFEN
 #ifndef KUFEN_TILT_OVERRIDE
 #undef TILT_START
 #undef TILT_STOP

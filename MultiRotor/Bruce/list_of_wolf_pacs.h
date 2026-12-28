@@ -14,6 +14,14 @@
 // no delay specification is needed
 //#define VOLTAGE_HIBERNATE
 
+// turn on normal run or kufen 1 options
+//#define NORMAL_RUN // normal production
+#define KUFEN 1 // 1,000 samples per second kufen option
+
+// for kufen option, additional options to override two of the kufen default features
+#define KUFEN_TILT_OVERRIDE // don't use 25/90, use normal production angles
+#define KUFEN_ALL_DATA // all force data, no "gear shifting"
+
 // options for on-chip accelerometer digital low pass filtering for clipping mitigation
 // uncomment exactly one choice
 

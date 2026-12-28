@@ -1368,11 +1368,11 @@ void send_imu_data(void)
             
 #if ( KUFEN == 1) 
 
-                        int16_t z_min = -z_accel[20*accel_read_buffer_index] ;
+            int16_t z_min = -z_accel[20*accel_read_buffer_index] ;
             int16_t z_max = z_min ;
             int16_t z_value = z_max ;
             uint16_t z_max_min = 0 ;
-            int sample_offset = 1 ;
+            int sample_offset = 1 ;          
             
             for ( sample_offset = 1 ; sample_offset <= 19 ; sample_offset++ )
             {
@@ -1385,6 +1385,7 @@ void send_imu_data(void)
             
             uint16_t g_max_pct = max_gyro/328 ;
             
+#ifndef KUFEN_ALL_DATA           
             if ( z_max_min < 1000 )
             {
                 if ( clipping_counter > 0)
@@ -1404,13 +1405,18 @@ void send_imu_data(void)
                 {
                     clipping_counter = clipping_counter + 1 ;
                 }
+#else
+            {
+#endif
+            
+                    
                 if(accel_read_buffer_index) { 
                 serial_output("%i,%.2f,%.2f,%.2f,%u,%u,%u,%u\r\n%i\n%i\n%i\n%i\n", 
                         
                 -z_accel[20*accel_read_buffer_index],
                  yaw_angle_8k , pitch_angle_8k , roll_angle_8k ,udb_cpu_load(),
                  z_max_min ,
-                 max_gyro/328 ,record_number ++ ,
+                 g_max_pct ,record_number ++ ,
                 
                 -z_accel[20*accel_read_buffer_index+4],
                 
@@ -1443,7 +1449,7 @@ void send_imu_data(void)
                 }                
         }
             
-#endif
+#endif // kufen 1
 
                 
 #if ( KUFEN == 4) 
