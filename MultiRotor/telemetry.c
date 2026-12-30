@@ -592,8 +592,20 @@ void send_spectral_data(void)
 
 int16_t clipping_counter = 0 ;
 
+#if ( UNFILTER == 1)
+int32_t prev_z = 0 ;
+#endif // unfilter true
+
+
+
 void send_imu_data(void)
 {
+
+
+    int32_t z1_in , z2_in , z3_in , z4_in , z5_in ;
+    int32_t z1_out , z2_out , z3_out , z4_out , z5_out ;
+    
+    
 #if ( RMS_AND_LPF_GUI == 1 )
     return ;
 #endif // RMS_AND_LPF_GUI   
@@ -1372,7 +1384,35 @@ void send_imu_data(void)
             int16_t z_max = z_min ;
             int16_t z_value = z_max ;
             uint16_t z_max_min = 0 ;
-            int sample_offset = 1 ;          
+            int sample_offset = 1 ;   
+            
+            z1_in = (int32_t) -z_accel[20*accel_read_buffer_index] ;
+                
+            z2_in = (int32_t) -z_accel[20*accel_read_buffer_index+4] ;
+                
+            z3_in = (int32_t) -z_accel[20*accel_read_buffer_index+8] ;
+                
+            z4_in = (int32_t) -z_accel[20*accel_read_buffer_index+12] ;
+                
+            z5_in = (int32_t) -z_accel[20*accel_read_buffer_index+16] ;
+            
+#if ( UNFILTER == 1)
+            
+            z1_out =  (( z1_in - prev_z ) >> UF_SHIFT ) + prev_z ;
+            z2_out =  (( z2_in - z1_in ) >> UF_SHIFT ) + z2_in ;
+            z3_out =  (( z3_in - z2_in ) >> UF_SHIFT ) + z3_in ;
+            z4_out =  (( z4_in - z3_in ) >> UF_SHIFT ) + z4_in ;
+            z5_out =  (( z5_in - z4_in ) >> UF_SHIFT ) + z5_in ;
+            prev_z = z5_in ;
+                               
+#else
+            z1_out = z1_in ;
+            z2_out = z2_in ;
+            z3_out = z3_in ;
+            z4_out = z4_in ;
+            z5_out = z5_in ;
+            
+#endif // unfilter
             
             for ( sample_offset = 1 ; sample_offset <= 19 ; sample_offset++ )
             {
@@ -1384,70 +1424,71 @@ void send_imu_data(void)
             z_max_min =(uint16_t) ((z_max-1)/2 - (z_min+1)/2) ;
             
             uint16_t g_max_pct = max_gyro/328 ;
-            
-#ifndef KUFEN_ALL_DATA           
+                       
             if ( z_max_min < 1000 )
             {
                 if ( clipping_counter > 0)
                 {
                     clipping_counter = clipping_counter - 1 ;
                 }
-                serial_output("%i,%.2f,%.2f,%.2f,%u,%u,%u,%u\r\n", 
-                        
-                -z_accel[20*accel_read_buffer_index],
-                 yaw_angle_8k , pitch_angle_8k , roll_angle_8k ,udb_cpu_load(),
-                 z_max_min ,
-                 g_max_pct ,record_number ++ );
+                
             }
             else
             {
                 if ( clipping_counter < 200 )
                 {
                     clipping_counter = clipping_counter + 1 ;
-                }
-#else
-            {
-#endif
+                } 
+            }
             
+            if ((clipping_counter > 0 )||(KUFEN_ALL_DATA == 1 ))
+            {
                     
                 if(accel_read_buffer_index) { 
-                serial_output("%i,%.2f,%.2f,%.2f,%u,%u,%u,%u\r\n%i\n%i\n%i\n%i\n", 
+                serial_output("%li,%.2f,%.2f,%.2f,%u,%u,%u,%u\r\n%li\n%li\n%li\n%li\n", 
                         
-                -z_accel[20*accel_read_buffer_index],
+                z1_out,
                  yaw_angle_8k , pitch_angle_8k , roll_angle_8k ,udb_cpu_load(),
                  z_max_min ,
                  g_max_pct ,record_number ++ ,
                 
-                -z_accel[20*accel_read_buffer_index+4],
-                
-                -z_accel[20*accel_read_buffer_index+8],
-                
-                -z_accel[20*accel_read_buffer_index+12],
-                
-                -z_accel[20*accel_read_buffer_index+16]
-                
-                        
-                        
+                        z2_out , z3_out , z4_out , z5_out
+                                                         
                         );				                
 			
                 }
                 else
                 {
-                serial_output("%i\n%i\n%i\n%i\n%i\n", 
-                 -z_accel[20*accel_read_buffer_index],
-                
-                -z_accel[20*accel_read_buffer_index+4],
-                
-                -z_accel[20*accel_read_buffer_index+8],
-                
-                -z_accel[20*accel_read_buffer_index+12],
-                
-                -z_accel[20*accel_read_buffer_index+16]
-                                  
-                        
+                serial_output("%li\n%li\n%li\n%li\n%li\n", 
+                        z1_out , z2_out , z3_out , z4_out , z5_out                      
                         );
-                }                
-        }
+                } 
+                    
+            }
+            else
+            {
+                    
+                if(accel_read_buffer_index) { 
+                serial_output("%i,%.2f,%.2f,%.2f,%u,%u,%u,%u\r\n", 
+                        
+                -z_accel[20*accel_read_buffer_index],
+                 yaw_angle_8k , pitch_angle_8k , roll_angle_8k ,udb_cpu_load(),
+                 z_max_min ,
+                 g_max_pct ,record_number ++
+                        
+                        
+                        );				                
+			
+                }               
+ 
+                
+            }
+                
+                    
+                     
+                
+                
+        
             
 #endif // kufen 1
 
