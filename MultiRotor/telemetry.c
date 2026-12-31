@@ -601,9 +601,10 @@ int32_t prev_z = 0 ;
 void send_imu_data(void)
 {
 
-
+#if ( KUFEN == 1)
     int32_t z1_in , z2_in , z3_in , z4_in , z5_in ;
     int32_t z1_out , z2_out , z3_out , z4_out , z5_out ;
+#endif // unfilter
     
     
 #if ( RMS_AND_LPF_GUI == 1 )
@@ -1441,7 +1442,7 @@ void send_imu_data(void)
                 } 
             }
             
-            if ((clipping_counter > 0 )||(KUFEN_ALL_DATA == 1 ))
+            if ((clipping_counter > 0 ))
             {
                     
                 if(accel_read_buffer_index) { 
