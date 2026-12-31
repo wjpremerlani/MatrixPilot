@@ -592,11 +592,8 @@ void send_spectral_data(void)
 
 int16_t clipping_counter = 0 ;
 
-#if ( UNFILTER == 1)
 int32_t prev_z = 0 ;
-#endif // unfilter true
-
-
+int16_t first_sample = 1 ;
 
 void send_imu_data(void)
 {
@@ -826,6 +823,19 @@ void send_imu_data(void)
 				
 			}
 			break;
+#if (UNFILTER == 1 )
+            case 27:
+            {
+                serial_output("accelerometer filter, defilter with shift = %u, filtering = %s.\n",UF_SHIFT,DLPF);
+            }
+            break;
+#else
+            case 27:
+            {
+                serial_output("no filter-defilter clipping protection.\n");
+            }
+            break;
+#endif // unfilter
 #ifdef JOSTLE_HIBERNATE_DELAY		
             case 28:
             {
@@ -962,7 +972,8 @@ void send_imu_data(void)
 
                 
 #ifdef KUFEN
-                serial_output("\r\nz_force_xx, yaw_xx,pitch_xx, roll_xx, cpu_xx ,zf_max_min_xx, gyro_max_pct_xx, seq_no_xx , time_stamp_xx\n");
+                first_sample = 1 ;
+                serial_output("\nz_force_xx, yaw_xx,pitch_xx, roll_xx, cpu_xx ,zf_max_min_xx, gyro_max_pct_xx, seq_no_xx , time_stamp_xx\n");
 #endif // KUFEN
                 
 #ifdef SPECTRAL_ANALYSIS_CONTINUOUS
@@ -1397,12 +1408,19 @@ void send_imu_data(void)
             z5_in = (int32_t) -z_accel[20*accel_read_buffer_index+16] ;
             
 #if ( UNFILTER == 1)
-            
-            z1_out =  (( z1_in - prev_z ) >> UF_SHIFT ) + prev_z ;
-            z2_out =  (( z2_in - z1_in ) >> UF_SHIFT ) + z2_in ;
-            z3_out =  (( z3_in - z2_in ) >> UF_SHIFT ) + z3_in ;
-            z4_out =  (( z4_in - z3_in ) >> UF_SHIFT ) + z4_in ;
-            z5_out =  (( z5_in - z4_in ) >> UF_SHIFT ) + z5_in ;
+            if ( first_sample == 1 )
+            {
+                z1_out = z1_in ;
+                first_sample = 0 ;
+            }
+            else
+            {
+                z1_out =  (( z1_in - prev_z ) << UF_SHIFT ) + prev_z ;
+            }
+            z2_out =  (( z2_in - z1_in ) << UF_SHIFT ) + z2_in ;
+            z3_out =  (( z3_in - z2_in ) << UF_SHIFT ) + z3_in ;
+            z4_out =  (( z4_in - z3_in ) << UF_SHIFT ) + z4_in ;
+            z5_out =  (( z5_in - z4_in ) << UF_SHIFT ) + z5_in ;
             prev_z = z5_in ;
                                
 #else

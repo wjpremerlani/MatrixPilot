@@ -22,11 +22,15 @@
 #define KUFEN_TILT_OVERRIDE // don't use 25/90, use normal production angles
 #define KUFEN_ALL_DATA 1  // set to 1 for all force data, no "gear shifting" otherwise set to 0
 
-#define UNFILTER 1 // set to 1 to unfilter the filtered data, otherwise set to 0
+#define UNFILTER 0 // set to 1 to filter, unfilter the data, otherwise set to 0
 
 // options for on-chip accelerometer digital low pass filtering for clipping mitigation
 // uncomment exactly one choice
 
+#ifndef MPU6000H
+#include "../libUDB/mpu6000.h"
+#define MPU6000H
+#endif // mpu6000
 //#define ACC_FILTERING BITS_DLPF_CFG_256HZ_NOLPF2  
 //#define ACC_FILTERING BITS_DLPF_CFG_188HZ         
 //#define ACC_FILTERING BITS_DLPF_CFG_98HZ          
@@ -37,12 +41,23 @@
 #define ACC_FILTERING BITS_DLPF_CFG_2100HZ_NOLPF
 
 #if ( UNFILTER == 1 )
-#define UF_SHIFT 3
+#define UF_SHIFT 2
+//#define UF_SHIFT 3
+//#define UF_SHIFT 4
+//#define UF_SHIFT 5
 #undef ACC_FILTERING
-#define ACC_FILTERING BITS_DLPF_CFG_20HZ
-#undef KUFEN_ALL_DATA
-#define KUFEN_ALL_DATA 1
-#endif // unfilter
+#define ACC_FILTERING BITS_DLPF_CFG_42HZ
+#define DLPF "42 HZ DLPF"
+//#define ACC_FILTERING BITS_DLPF_CFG_20HZ
+//#define DLPF "20 HZ DLPF"
+//#define ACC_FILTERING BITS_DLPF_CFG_10HZ
+//#define DLPF "10 HZ DLPF"
+//#define ACC_FILTERING BITS_DLPF_CFG_5HZ
+//#define DLPF "5 HZ DLPF"
+#else
+#undef ACC_FILTERING
+#define ACC_FILTERING BITS_DLPF_CFG_2100HZ_NOLPF
+#endif
 
 // list of wolf_pacs, select one for programming by uncommenting its line
 //
